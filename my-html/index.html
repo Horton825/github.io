@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025年锅炉知识模拟考试 (完整题库版)</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #666;
+            font-size: 16px;
+        }
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: #fff;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+        .btn-large {
+            display: block;
+            width: 200px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 18px;
+            padding: 15px;
+        }
+        .question-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fafafa;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+        .question-text {
+            font-size: 16px;
+            margin-bottom: 10px;
+            line-height: 2.2;
+        }
+        .blank-input {
+            border: none;
+            border-bottom: 2px solid #555;
+            background: #fff;
+            font-size: 16px;
+            padding: 2px 5px;
+            margin: 0 5px;
+            width: 130px;
+            text-align: center;
+            outline: none;
+            color: #333;
+            border-radius: 3px;
+        }
+        .blank-input:focus {
+            border-bottom-color: #3498db;
+            background: #eaf2f8;
+        }
+        .blank-input.success {
+            border-bottom-color: #2ecc71;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        .blank-input.error {
+            border-bottom-color: #e74c3c;
+            color: #e74c3c;
+        }
+        .correct-answer {
+            color: #e74c3c;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 5px;
+            background: #fadbd8;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        #result-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e8f8f5;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+        #result-section h2 {
+            margin: 0 0 10px;
+            color: #16a085;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="home-view">
+    <h1>2025年锅炉最新题库模拟测试 (104题完整版)</h1>
+    <p class="intro">
+        <strong>考试规则：</strong><br>
+        1. 系统将从完整的104道题库中随机抽取40道题。<br>
+        2. 满分40分，每道题如有空白未填或填写错误，该题即视为错误，扣1分。<br>
+        3. 提交后系统将自动校对并展示正确答案。
+    </p>
+    <button class="btn btn-large" onclick="startExam()">开始考试</button>
+</div>
+
+<div class="container" id="exam-view" style="display:none;">
+    <h1>在线答题</h1>
+    <div id="result-section">
+        <h2>考试结束！</h2>
+        <p id="score-display" style="font-size: 26px; font-weight: bold;"></p>
+        <button class="btn" onclick="location.reload()" style="margin-top: 15px;">返回首页重考</button>
+    </div>
+    <div id="questions-container"></div>
+    <div style="text-align: center; margin-top: 30px;" id="submit-wrapper">
+        <button class="btn btn-large" onclick="submitExam()" style="background: #e67e22;">提交试卷</button>
+    </div>
+</div>
+
+<script>
+    // 完整收录原文档中的所有104个考点
+    const questionBank = [
+        { text: "1. 锅炉型号为{blank}式{blank}、{blank}、{blank}、{blank}全{blank}π型布置循环硫化床锅炉。", answers: ["CG-240/9.81-MX1", "高温高压", "单汽包横置式", "单炉膛", "自然循环", "钢架"] },
+        { text: "2. 锅炉额定蒸发量{blank}t/h，额定蒸汽温度{blank}℃，额定蒸汽压力{blank}Map，给水温度{blank}℃，排烟温度{blank}℃，一、二次风机热风温度{blank}℃。", answers: ["240", "540", "9.81", "215", "140", "230"] },
+        { text: "3. 煤的粒度{blank}mm，低温过热器出口温度{blank}℃，屏过出口温度{blank}℃，一级减温器入口温度{blank}℃，二级减温器入口温度{blank}℃。", answers: ["0-10", "403", "471", "390", "451"] },
+        { text: "4. 汽包壁温{blank}℃，锅炉给水压力{blank}Mpa，汽包正常水位 ±{blank}mm，锅炉炉膛床温{blank}℃，炉膛出口压力{blank}pa。", answers: ["317", "14", "50", "891", "-20"] },
+        { text: "5. 汽包安全门启动压力{blank}Mpa，回座压力{blank}Mpa；集汽集箱安全门启动压力{blank}Mpa，回座压力{blank}Mpa。", answers: ["11.6", "10.8", "10.3", "9.6"] },
+        { text: "6. 汽包水位保护报警值 ±{blank}mm，事故放水开启值＋{blank}mm，MFT动作值 ±{blank}。", answers: ["50", "125", "190"] },
+        { text: "7. 给水品质：硬度～{blank}，PH值{blank}。蒸汽品质：纳 ≤{blank}ug/kg，二氧化硅 ≤{blank}ug/kg，导电度 ≤{blank}um/cm。", answers: ["0", "8.8-9.3", "10", "200", "0.3"] },
+        { text: "8. 滑动轴承机侧械温度不得超{blank}℃，电机侧温度不得超{blank}℃。", answers: ["70", "80"] },
+        { text: "9. 滚动轴承机侧械温度不得超{blank}℃，电机侧温度不得超{blank}℃。", answers: ["80", "100"] },
+        { text: "10. 引风机风量{blank}m³/h，全压效率{blank}pa，引风机电机功率{blank}kw，电压{blank}V，电流{blank}A。", answers: ["303400", "11000", "1250", "10000", "86.7"] },
+        { text: "11. 高流风机风量{blank}m³/min，风压{blank}pa，电机功率{blank}KW，电流{blank}A，电压{blank}V。", answers: ["76", "38.4", "75", "140", "380"] },
+        { text: "12. 一次风机风量{blank}m³/h，风压{blank}pa，电机功率{blank}kw，电压{blank}V，电流{blank}A。", answers: ["204600", "24150", "2000", "10000", "135.1"] },
+        { text: "13. 二次风机风量{blank}m³/h，风压{blank}pa，电机功率{blank}kw，电压{blank}V，电流{blank}A。", answers: ["118200", "10200", "630", "10000", "44.8"] },
+        { text: "14. 锅炉给煤机出力{blank}t，电机功率{blank}KW，电流{blank}A。", answers: ["40", "3", "6.34"] },
+        { text: "15. 锅炉冷渣机额定排渣量{blank}T/H，进渣温度{blank}℃，排渣温度{blank}℃，冷却水进水温度{blank}℃，冷却水压力{blank}MPa，电机功率{blank}KW，电压{blank}v，电流{blank}A。", answers: ["0-18", "950", "130", "40", "1.0-1.5", "30", "380", "57"] },
+        { text: "16. 冷渣水泵流量{blank}m³/h，扬程{blank}M，电机功率{blank}KW，电压{blank}V，电流{blank}A。", answers: ["100", "20", "11", "380", "22.3"] },
+        { text: "17. 斗提机出力{blank}m³/h，提升高度{blank}m，电机功率{blank}KW，电压{blank}v，电流{blank}A。", answers: ["48", "24", "15", "380", "30.1"] },
+        { text: "18. 链斗机出力{blank}T/H，输送距离{blank}M，电机功率{blank}KW，电压{blank}v，电流{blank}A。", answers: ["45", "20", "11", "380", "23"] },
+        { text: "19. 油泵流量{blank}m³/h，扬程{blank}M，电机功率{blank}KW，电压{blank}v，电流{blank}A。", answers: ["12.3", "418", "37", "380", "67.9/39.2"] },
+        { text: "20. 冷渣机保护有{blank}、{blank}、{blank}、{blank}。", answers: ["超温报警", "断水保护", "筒体位移", "超压报警"] },
+        { text: "21. 对于10kv电机在正常情况下允许在冷态下启动{blank}次，每次间隔时间不得小于{blank}。", answers: ["2", "5分钟"] },
+        { text: "22. 手按事故按钮时间不少于{blank}，防止{blank}。", answers: ["1分钟", "集控室在合闸"] },
+        { text: "24. 锅炉保养有{blank}和{blank}。", answers: ["干保养", "湿保养"] },
+        { text: "25. 锅炉湿保养有{blank}、{blank}、{blank}、{blank}、{blank}。锅炉干保养有{blank}、{blank}、{blank}、{blank}。", answers: ["联氨法", "氨法", "碱液法", "蒸汽压力法", "给水压力溢流法", "干燥剂法", "充氮法", "余热烘干法", "真空干燥法"] },
+        { text: "26. MFT将引发什么动作：{blank}、{blank}、{blank}、{blank}。", answers: ["给煤机跳闸", "停运石灰石", "关减温水总门", "关闭油角阀"] },
+        { text: "27. 入炉煤粒度为{blank}㎜，石灰石粒径大都应为{blank}㎜。", answers: ["0-10", "0-1"] },
+        { text: "28. 水压试验：工作压力为{blank}MPa【汽包压力】；超压试验为{blank}【汽包压力{blank}倍】。", answers: ["10.8", "13.5Mpa", "1.25"] },
+        { text: "29. 锅炉启动前进水温度在{blank}℃，控制上水速度，冬季不少于{blank}，夏季不少于{blank}。汽包上下壁温差控制在{blank}℃，上水至汽包水位{blank}mm时停止上水。", answers: ["30-70", "4小时", "2小时", "50", "－100"] },
+        { text: "30. 锅炉各项热损失中，最大的热损失是{blank}。", answers: ["排烟热损失"] },
+        { text: "31. 锅炉水压试验的目的是为了检验承压部件的{blank}；分为{blank}和{blank}两种。", answers: ["强度和严密性", "工作压力试验", "超压试验"] },
+        { text: "32. 锅炉燃烧时，如火焰亮白刺眼，表示风量{blank}，这时炉膛温度较高；如火焰暗红，表示风量{blank}。", answers: ["偏大", "过小"] },
+        { text: "33. 布风装置由{blank}、{blank}和{blank}等组成。", answers: ["风室", "布风板", "风帽"] },
+        { text: "34. 流化床锅炉临界流化风量是指床料{blank}。", answers: ["最小流化风量"] },
+        { text: "35. 锅炉严重满水时，过热蒸汽温度{blank}，蒸汽管道会可能会发生{blank}。", answers: ["骤降", "水冲击"] },
+        { text: "36. 为防止汽包壁温差过大，停炉后应将锅炉上水至{blank}。", answers: ["高水位"] },
+        { text: "37. 锅炉的过热器按其传热方式分为三种：{blank}过热器，{blank}过热器，{blank}过热器。", answers: ["对流式", "辐射式", "半辐射式"] },
+        { text: "38. 锅炉三冲量给水自动调节系统是根据{blank}、{blank}和{blank}三个信号调节汽包水位的。", answers: ["汽包水位", "给水流量", "蒸汽流量"] },
+        { text: "39. 锅炉三大安全附件为{blank}、{blank}、{blank}。", answers: ["安全阀", "水位计", "压力表"] },
+        { text: "40. 水压试验分为{blank}和{blank}两种。", answers: ["工作压力试验", "超压试验"] },
+        { text: "41. 定期排污应尽量在锅炉{blank}负荷时进行。", answers: ["低"] },
+        { text: "42. 炉膛内烟气对水冷壁的主要换热方式是{blank}。", answers: ["辐射换热"] },
+        { text: "43. 锅炉蒸发设备的水循环分为{blank}和{blank}两种。", answers: ["自然循环", "强制循环"] },
+        { text: "44. 锅炉排污分为{blank}和{blank}两种。", answers: ["定期排污", "连续排污"] },
+        { text: "45. 管道上产生的阻力损失分为{blank}损失和{blank}损失。", answers: ["沿程阻力", "局部阻力"] },
+        { text: "46. 循环流化床料层不正常流化状态主要有{blank}、{blank}、{blank}。", answers: ["沟流", "气泡和节涌", "分层"] },
+        { text: "47. 完全燃烧的必要条件是{blank}、{blank}、{blank}、{blank}。", answers: ["充足的燃烧时间", "合适的空气量", "相当高的炉膛温度", "煤与空气的良好混合"] },
+        { text: "48. 锅炉的燃烧设备包括{blank}、{blank}和{blank}。", answers: ["燃烧室", "燃烧器", "点火装置"] },
+        { text: "49. 锅炉按水循环方式的不同可分为{blank}、{blank}、{blank}、{blank}等。", answers: ["自然循环锅炉", "强制循环锅炉", "直流锅炉", "复合循环锅炉"] },
+        { text: "50. 润滑油对轴承起{blank}和{blank}、{blank}等作用。", answers: ["润滑", "冷却", "清洗"] },
+        { text: "51. 锅炉排污操作时，二次门应先{blank}后{blank}。", answers: ["关", "开"] },
+        { text: "52. 循环流化床锅炉床温太高容易{blank}，床温太低容易{blank}。", answers: ["结焦", "灭火"] },
+        { text: "53. 锅炉连续排污管安装在炉水浓度最大的区域，一般装在汽包正常水位既零位下{blank}mm处。", answers: ["200—300"] },
+        { text: "54. 本炉燃烧设备主要由{blank}、{blank}、{blank}、{blank}、{blank}组成。", answers: ["给煤装置", "布风装置", "二次风装置", "飞灰循环装置", "点火系统"] },
+        { text: "55. 转机试运时间要求：新安装机械不少于{blank}，大修后的一般不少于{blank}，特殊情况下也不少于{blank}。", answers: ["8小时", "2小时", "1小时"] },
+        { text: "56. 对于10KV电机,在正常情况下,允许在冷态下启动{blank}次,每次间隔时间不得小于{blank}分钟。", answers: ["2", "5"] },
+        { text: "58. 在整个点火升压过程中，锅炉停止上水必须开启{blank}门，上水时关闭。", answers: ["省煤器再循环"] },
+        { text: "59. 汽包外径为{blank}mm,壁厚为{blank}mm,材料为{blank}。", answers: ["1800", "100", "19Mn6"] },
+        { text: "60. 为保证蒸汽品质良好，在汽包内部还装有{blank}、{blank}和{blank}。", answers: ["磷酸盐加药管", "连续不断排污管", "紧急放水管"] },
+        { text: "61. 为了监督给水、炉水和蒸汽品质，装设了{blank}、{blank}、{blank}和{blank}装置。", answers: ["给水", "炉水", "饱和蒸汽", "过热蒸汽取样"] },
+        { text: "62. 燃烧设备主要由{blank}、{blank}、{blank}、{blank}、{blank}。", answers: ["给煤装置", "布风装置", "二次风装置", "飞灰循环装置", "点火系统组成"] },
+        { text: "63. 锅炉水冷壁管内结垢后可造成{blank}、{blank}。锅炉点火初期，加强水冷壁下联箱放水，其目的是促进{blank}使受热面受热{blank}以减小汽包{blank}。", answers: ["传热减弱", "壁温升高", "水循环", "均匀", "壁温差"] },
+        { text: "64. 膨胀指示器是用来监视{blank}和{blank}等厚壁压力容器在点火升压过程中的膨胀情况的。", answers: ["汽包", "联箱"] },
+        { text: "65. 锅炉燃烧产生的污染物有{blank}、{blank}、{blank}等。", answers: ["粉尘", "SO2", "NOx"] },
+        { text: "66. 一、二次风机轴承用油{blank}，引风机轴承加油{blank}型号，高流风机加油冬季{blank}夏季{blank}型号。", answers: ["#46机械油", "#46汽轮机油", "#100", "#220齿轮油"] },
+        { text: "67. 为防止汽包壁温差过大，停炉后应将锅炉上水至{blank}。", answers: ["高水位"] },
+        { text: "68. 当给水温度降低时，加热给水所需的热量{blank}，其结果将使过热汽温{blank}。", answers: ["增加", "升高"] },
+        { text: "69. 当发现转机轴承的温度升高较快时，应首先检查{blank}，{blank}和轴承{blank}是否正常。", answers: ["油质", "油位", "冷却水"] },
+        { text: "70. 锅炉的过热器按其传热方式分为三种：{blank}过热器，{blank}过热器，{blank}过热器。", answers: ["对流式", "辐射式", "半辐射式"] },
+        { text: "71. 在外界负荷不变时，强化燃烧，水位的变化是：先{blank}，然后{blank}。", answers: ["上升", "下降"] },
+        { text: "72. 流体的体积随它所受压力的增加而{blank}；随温度的升高{blank}。", answers: ["减小", "增大"] },
+        { text: "73. 离心泵启动前，应{blank}出口门，{blank}入口门。", answers: ["关闭", "开启"] },
+        { text: "74. 炉膛内烟气对水冷壁的主要换热方式是{blank}。", answers: ["辐射换热"] },
+        { text: "75. 锅炉水冷壁管内结垢后可造成{blank}、{blank}。", answers: ["传热减弱", "壁温升高"] },
+        { text: "76. 进行锅炉压火操作停止给煤后应等{blank}，{blank}时再停运所有风机运行。", answers: ["床温下降", "氧量上升"] },
+        { text: "77. 循环流化床锅炉清洁燃烧主要是指燃烧过程中使{blank}和{blank}减少。", answers: ["硫", "氮氧化物"] },
+        { text: "78. 锅炉严重满水时，过热蒸汽温度{blank}，蒸汽管道会可能会发生{blank}。", answers: ["骤降", "水冲击"] },
+        { text: "79. #1炉连排至定排扩容器直通门在什么位置安装{blank}", answers: ["连排扩容器上方"] },
+        { text: "80. #2炉连排至定排扩容器直通门在什么位置安装{blank}", answers: ["2#炉西侧6.3米处楼梯旁"] },
+        { text: "81. #3炉连排至定排扩容器直通门在什么位置安装{blank}", answers: ["3#炉15米4#给煤机处"] },
+        { text: "82. #1炉给水平台放水放到哪{blank}、#1炉主汽二道门前疏水放到哪{blank}、#2炉给水平台放水放到哪{blank}，#2炉主汽二道门前疏水放到哪{blank}。#3炉给水平台放水放到哪{blank}、#3炉主汽二道门前疏水放到哪{blank}。", answers: ["1#炉定排扩容器", "疏水扩容器疏水箱", "3#炉定排扩容器", "3#炉定排扩容器或疏水扩容器", "3#炉定排扩容器", "3#炉定排扩容器或疏水扩容器"] },
+        { text: "83. 尿素间加热用汽源由哪台炉暖风器母管供给{blank}。", answers: ["2#炉"] },
+        { text: "84. #1炉暖风器疏水回水分别去{blank}、#2炉暖风器疏水回水分别去{blank}。#3炉暖风器疏水回水分别去{blank}。", answers: ["1#炉定排扩容器、疏水箱", "1#炉定排扩容器、低位水箱", "工业水池、疏水箱"] },
+        { text: "85. 汽包中存有一定的水量，因而有一定的{blank}能力。在负荷变化时可以减缓{blank}的变化速度。", answers: ["储热", "汽压"] },
+        { text: "86. 大型电机在跳闸后必须查明原因，严禁{blank}，严防损坏设备。", answers: ["抢合闸"] },
+        { text: "87. 低压设备跳闸影响安全运行时只能强送{blank}次，不成功者不许强送第{blank}次，应通知电气查明原因。", answers: ["1", "2"] },
+        { text: "88. 尿素泵功率{blank}KW流量{blank}m³/h电流{blank}。", answers: ["4", "5.8", "7.9/8.7A"] },
+        { text: "89. 除盐水泵功率{blank}KW流量{blank}m³/h电流{blank}。", answers: ["3", "3", "6.3/6.9"] },
+        { text: "90. 搅拌泵功率{blank}KW电流{blank}。", answers: ["7.5", "15.5"] },
+        { text: "91. 水压试验升压速度控制每分钟{blank}MPa，当压力升至5.0MPa时，升压速度每分钟{blank}MPa/min。", answers: ["0.2-0.3", "0.1"] },
+        { text: "92. 水压试验完毕后，用本体疏水控制降压，每分钟不超过{blank}Mpa。", answers: ["0.5"] },
+        { text: "93. 锅炉投油枪点火时，控制床温升速{blank}℃/h，烟气发生器温度小于{blank}℃。", answers: ["100", "950"] },
+        { text: "94. 锅炉正常运行时，床压应控制在{blank}KPa左右。", answers: ["9～11"] },
+        { text: "95. 回料器温度降至{blank}℃以下停止高压流化风机运行。", answers: ["260"] },
+        { text: "96. 停炉降压时，控制降压速度为{blank}MPa/min，汽包上下壁温差不大于{blank}℃，最大不超过{blank}℃。", answers: ["0.05～0.1", "40", "50"] },
+        { text: "97. 停止上水后，立即开启{blank}，以保护省煤器。", answers: ["省煤器再循环门"] },
+        { text: "98. 引风机电机轴承温度{blank}℃报警 {blank}℃跳闸，风机轴承温度{blank}℃报警{blank}℃跳闸，引风机轴承振速{blank}mm/s报警 {blank}mm/s；电机定子绕组温度{blank}℃报警{blank}℃跳闸。", answers: ["65", "95", "65", "85", "5", "7.1", "110", "130"] },
+        { text: "99. 循环流化床锅炉上部和下部区域颗粒浓度差别较大，上部区域为{blank}，下部区域为{blank}。", answers: ["密相区", "稀相区"] },
+        { text: "100. 烟气在线数据控制{blank}、{blank}。", answers: ["SO2", "NOX"] },
+        { text: "101. 我厂旋风分离器冷却方式为{blank}、返料器形式为{blank}。", answers: ["水冷", "J型阀"] },
+        { text: "102. 锅炉热损失有{blank}、{blank}、{blank}、{blank}、{blank}；其中{blank}热损失最大。", answers: ["机械不完全燃烧热损失", "化学不完全燃烧热损失", "散热损失", "排烟热损失", "排渣热损失", "排烟热损失"] },
+        { text: "103. 连续排污管口一般装在汽包正常水位下{blank}ｍｍ处，以连续排出高{blank}的锅水，从而改善锅水{blank}。", answers: ["200～300", "浓度", "品质"] },
+        { text: "104. 冲洗水位计时，应站在水位计的{blank}，打开阀门时应{blank}。", answers: ["侧面", "缓慢小心"] }
+    ];
+
+    let currentQuestions = [];
+
+    // 随机打乱数组函数
+    function shuffleArray(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex != 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    }
+
+    function startExam() {
+        document.getElementById('home-view').style.display = 'none';
+        document.getElementById('exam-view').style.display = 'block';
+        
+        // 从完整的104题中随机抽取40题
+        currentQuestions = shuffleArray([...questionBank]).slice(0, 40);
+        renderQuestions();
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        
+        currentQuestions.forEach((q, index) => {
+            let htmlText = q.text;
+            q.answers.forEach((_, aIndex) => {
+                htmlText = htmlText.replace('{blank}', `<input type="text" class="blank-input" data-qid="${index}" data-aindex="${aIndex}" autocomplete="off">`);
+            });
+
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question-item';
+            qDiv.innerHTML = `<div class="question-text"><strong>第 ${index + 1} 题：</strong> ${htmlText}</div>`;
+            container.appendChild(qDiv);
+        });
+    }
+
+    function submitExam() {
+        if (!confirm('确定要交卷吗？未作答或错误的空白都会导致该题扣1分。')) return;
+
+        let score = 40; // 满分40分
+        
+        currentQuestions.forEach((q, index) => {
+            const inputs = document.querySelectorAll(`input[data-qid="${index}"]`);
+            let isQuestionCorrect = true;
+
+            inputs.forEach(input => {
+                const aIndex = input.getAttribute('data-aindex');
+                const userAnswer = input.value.trim();
+                const correctAnswer = q.answers[aIndex];
+
+                // 统一半角处理，容错处理
+                const normalizedUser = userAnswer.replace(/，/g, ',').replace(/～/g, '~');
+                const normalizedCorrect = correctAnswer.replace(/，/g, ',').replace(/～/g, '~');
+
+                if (normalizedUser === normalizedCorrect && userAnswer !== "") {
+                    input.classList.add('success');
+                } else {
+                    isQuestionCorrect = false;
+                    input.classList.add('error');
+                    
+                    const span = document.createElement('span');
+                    span.className = 'correct-answer';
+                    span.innerText = ` （正解：${correctAnswer}）`;
+                    input.parentNode.insertBefore(span, input.nextSibling);
+                }
+                input.disabled = true; 
+            });
+
+            // 只要有错漏，该题即扣一分
+            if (!isQuestionCorrect) {
+                score -= 1;
+            }
+        });
+
+        document.getElementById('submit-wrapper').style.display = 'none';
+        const resultSection = document.getElementById('result-section');
+        resultSection.style.display = 'block';
+        
+        const scoreDisplay = document.getElementById('score-display');
+        scoreDisplay.innerText = `最终得分：${score} / 40 分`;
+        scoreDisplay.style.color = score >= 36 ? '#27ae60' : (score >= 24 ? '#d35400' : '#c0392b');
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
